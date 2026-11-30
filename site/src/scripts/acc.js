@@ -1,4 +1,5 @@
-// Title lists that open in place (Mindset, Trial of Chaos, Patch Changes).
+// Title lists that open in place (Mechanics, Mindset, Trial of Chaos, Patch Changes).
+// Every entry starts open (rendered with <details open>); readers close them as they go.
 // - A link to an entry (#p3, #t12, #c2, from search, favourites or a shared link) opens it.
 // - "Open all" / "Close all" buttons.
 function openFromHash() {

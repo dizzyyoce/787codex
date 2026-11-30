@@ -231,3 +231,12 @@ h2.section.grp .n { color: var(--muted); }
 .toc-row .quick { font-size: 14px; color: var(--muted); }
 .acc-body .links { align-items: center; }
 .acc-body .more-link { font-size: 14px; }
+
+/* Title lists: entries open by default; the entry's video thumbnail sits on the right (hidden on phones) */
+.acc-body.has-thumb { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; align-items: start; }
+.acc-main { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.acc-thumb { position: relative; display: block; width: 240px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: #000; }
+.acc-thumb img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.acc-thumb:hover .nv-play, .acc-thumb:focus-visible .nv-play { background: var(--accent); }
+@media (max-width: 900px) { .acc-thumb { width: 180px; } }
+@media (max-width: 720px) { .acc-body.has-thumb { grid-template-columns: minmax(0, 1fr); } .acc-thumb { display: none; } }
