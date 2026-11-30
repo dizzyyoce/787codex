@@ -232,7 +232,7 @@ h2.section.grp .n { color: var(--muted); }
 .acc-body .links { align-items: center; }
 .acc-body .more-link { font-size: 14px; }
 
-/* Title lists: entries open by default; the entry's video thumbnail sits on the right (hidden on phones) */
+/* Title lists: each entry starts as its title plus a 2-line preview; opened, its video thumbnail sits on the right (hidden on phones) */
 .acc-body.has-thumb { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; align-items: start; }
 .acc-main { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .acc-thumb { position: relative; display: block; width: 240px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: #000; }
@@ -240,3 +240,7 @@ h2.section.grp .n { color: var(--muted); }
 .acc-thumb:hover .nv-play, .acc-thumb:focus-visible .nv-play { background: var(--accent); }
 @media (max-width: 900px) { .acc-thumb { width: 180px; } }
 @media (max-width: 720px) { .acc-body.has-thumb { grid-template-columns: minmax(0, 1fr); } .acc-thumb { display: none; } }
+.acc-peek { margin: -4px 48px 14px 48px; cursor: pointer; max-width: 65ch;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.acc-item details[open] + .acc-peek, .acc-titles .acc-peek { display: none; }
+@media (max-width: 520px) { .acc-peek { margin: -4px 16px 12px 16px; } }

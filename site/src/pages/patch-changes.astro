@@ -21,7 +21,7 @@ const groups = [...patches].sort((a, b) => comparePatch(b, a)).map((p) => ({ pat
       <h2 class="section grp" id={g.id}><span class="chip">Patch {g.patch}</span><span class="n">{g.items.length}</span></h2>
       <div class="acc">{g.items.map((c) => (
         <div class="acc-item" data-row data-id={c.fav} data-patch={c.patch} id={c.anchor}>
-          <details open>
+          <details>
             <summary>{c.head}</summary>
             <div class="acc-body has-thumb">
               <div class="acc-main">
@@ -33,6 +33,7 @@ const groups = [...patches].sort((a, b) => comparePatch(b, a)).map((p) => ({ pat
               <AccThumb id={c.video} />
             </div>
           </details>
+          {c.what && <div class="acc-peek" aria-hidden="true">{c.what}</div>}
           <button type="button" class="star" data-fav={c.fav} aria-pressed="false" aria-label="Add to favourites" title="Add to favourites">☆</button>
         </div>))}
       </div>

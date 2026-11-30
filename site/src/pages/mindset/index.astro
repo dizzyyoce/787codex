@@ -20,7 +20,7 @@ const groups = cats.map((c) => ({ cat: c, id: "cat-" + c.toLowerCase().replace(/
       <h2 class="section grp" id={g.id}><span class={tagClass("mcat", g.cat)}>{g.cat}</span><span class="n">{g.items.length}</span></h2>
       <div class="acc">{g.items.map((m) => (
         <div class="acc-item" data-row data-id={m.fav} data-cat={m.cat} id={m.anchor}>
-          <details open>
+          <details>
             <summary>{m.head}</summary>
             <div class="acc-body has-thumb">
               <div class="acc-main">
@@ -31,6 +31,7 @@ const groups = cats.map((c) => ({ cat: c, id: "cat-" + c.toLowerCase().replace(/
               <AccThumb id={m.video} />
             </div>
           </details>
+          {m.text && <div class="acc-peek" aria-hidden="true">{m.text}</div>}
           <button type="button" class="star" data-fav={m.fav} aria-pressed="false" aria-label="Add to favourites" title="Add to favourites">☆</button>
         </div>))}
       </div>
