@@ -1,5 +1,6 @@
 // Title lists that open in place (Mechanics, Mindset, Trial of Chaos, Patch Changes).
-// Every entry starts as a preview: its title plus the first 2 lines (.acc-peek, shown while closed).
+// Mechanics and Mindset entries start as a preview: title plus the first 2 lines (.acc-peek, shown while closed).
+// Trial of Chaos and Patch Changes entries are short, so they start fully open (<details open>).
 // Tapping the title or the preview opens the full entry. "Close all" goes to titles only (no previews).
 // - A link to an entry (#p3, #t12, #c2, from search, favourites or a shared link) opens it.
 // - "Open all" / "Close all" buttons.
