@@ -1,0 +1,13 @@
+---
+// Video thumbnail on the right of an open title-list entry (hidden on phones, where the Watch button stays).
+import { V, ytId } from "../lib/data.js";
+const { id } = Astro.props;
+const v = id ? V[id] : null;
+const yt = v ? ytId(v.url) : null;
+---
+{yt && (
+  <a class="acc-thumb" href={v.url} target="_blank" rel="noopener" title={v.title} aria-label={`Watch: ${v.title}`} tabindex="-1">
+    <img src={`https://i.ytimg.com/vi/${yt}/mqdefault.jpg`} alt="" width="320" height="180" loading="lazy">
+    <span class="nv-play" aria-hidden="true">▶</span>
+  </a>
+)}

@@ -21,10 +21,11 @@ const vids = [...new Set(DATA.toc.map((t) => t.video).filter(Boolean))];
       <h2 class="section grp" id={g.id}><span class={tagClass("sec", g.sec)}>{g.sec}</span><span class="n">{g.items.length}</span></h2>
       <div class="acc">{g.items.map((t) => (
         <div class="acc-item" data-row data-id={t.fav} data-section={t.section} id={t.anchor}>
-          <details>
+          <details open>
             <summary>{t.head}{t.patch && <span class="chip">Patch {t.patch}</span>}</summary>
             <div class="acc-body"><p class="text">{t.note}</p></div>
           </details>
+          {t.note && <div class="acc-peek" aria-hidden="true">{t.note}</div>}
           <button type="button" class="star" data-fav={t.fav} aria-pressed="false" aria-label="Add to favourites" title="Add to favourites">☆</button>
         </div>))}
       </div>

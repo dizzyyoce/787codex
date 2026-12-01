@@ -2,6 +2,7 @@
 import Linked from "../components/Linked.astro";
 import Base from "../layouts/Base.astro";
 import Watch from "../components/Watch.astro";
+import AccThumb from "../components/AccThumb.astro";
 import Filters from "../components/Filters.astro";
 import { DATA, B, buildUrl, byVideoDate, comparePatch } from "../lib/data.js";
 // Newest patch first (many changes come from patch notes and have no video), then newest video within a patch.
@@ -20,15 +21,19 @@ const groups = [...patches].sort((a, b) => comparePatch(b, a)).map((p) => ({ pat
       <h2 class="section grp" id={g.id}><span class="chip">Patch {g.patch}</span><span class="n">{g.items.length}</span></h2>
       <div class="acc">{g.items.map((c) => (
         <div class="acc-item" data-row data-id={c.fav} data-patch={c.patch} id={c.anchor}>
-          <details>
+          <details open>
             <summary>{c.head}</summary>
-            <div class="acc-body">
+            <div class="acc-body has-thumb">
+              <div class="acc-main">
               <Linked text={c.what} /><p class="small"><b>Affects:</b> {c.affects}</p>
               {c.buildIds.length > 0 && <div class="meta">{c.buildIds.map((id) => B[id]).map((b) => (
                 <a class="chip tag" href={buildUrl(b)} data-hc={"b:" + b.id}>{b.name}{b.version ? ` (${b.version})` : ""}</a>))}</div>}<p class="small">Source: {c.source}</p>
               <div class="links"><Watch id={c.video} /></div>
             </div>
+              <AccThumb id={c.video} />
+            </div>
           </details>
+          {c.what && <div class="acc-peek" aria-hidden="true">{c.what}</div>}
           <button type="button" class="star" data-fav={c.fav} aria-pressed="false" aria-label="Add to favourites" title="Add to favourites">☆</button>
         </div>))}
       </div>

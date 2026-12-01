@@ -3,6 +3,7 @@ import Base from "../../layouts/Base.astro";
 import Filters from "../../components/Filters.astro";
 import Linked from "../../components/Linked.astro";
 import Watch from "../../components/Watch.astro";
+import AccThumb from "../../components/AccThumb.astro";
 import { mechUrl, tagClass, mechanicsNewest } from "../../lib/data.js";
 const list = mechanicsNewest();
 const groups = [
@@ -23,11 +24,15 @@ const groups = [
           data-text={[m.name, m.desc, m.notes].filter(Boolean).join(" ").toLowerCase()}>
           <details>
             <summary>{m.head}{m.patch && <span class="chip">Patch {m.patch}</span>}</summary>
-            <div class="acc-body">
+            <div class="acc-body has-thumb">
+              <div class="acc-main">
               <Linked text={m.desc} exclude={m.id} />
               <div class="links"><Watch id={m.video} /><a class="more-link" href={mechUrl(m)}>Read full description →</a></div>
             </div>
+              <AccThumb id={m.video} />
+            </div>
           </details>
+          {m.desc && <div class="acc-peek" aria-hidden="true">{m.desc}</div>}
           <button type="button" class="star" data-fav={m.fav} aria-pressed="false" aria-label="Add to favourites" title="Add to favourites">☆</button>
         </div>))}
       </div>
