@@ -6,12 +6,12 @@ import { DATA, buildsNewest } from "../../lib/data.js";
 const uniq = (k) => [...new Set(DATA.builds.map((b) => b[k]).filter(Boolean))].sort();
 ---
 <Base title="Builds" section="builds" description="Every 787prada PoE2 build guide, with status, key tech, skills and links to the videos and poe.ninja.">
-  <Filters noun="builds" hideOld favs placeholder="Filter builds…" fields={[
+  <Filters noun="builds" hideOld hidePre10 favs placeholder="Filter builds…" fields={[
     { key: "cls", label: "Class", values: uniq("cls") },
     { key: "asc", label: "Ascendancy", values: uniq("asc") },
     { key: "status", label: "Status", values: uniq("status") },
     { key: "patch", label: "Patch", values: uniq("patch") },
   ]} />
   <div class="grid two">{buildsNewest().map((b) => <BuildCard b={b} />)}</div>
-  <p class="empty" hidden>No builds match. Clear the filter or choose “all”.</p>
+  <p class="empty" hidden>No builds match. Clear the filter or choose “all”.{!process.env.SITE_ARCHIVE && <span class="era-only"> Builds from before 1.0 are hidden: untick “Hide pre-1.0 builds” to see them.</span>}</p>
 </Base>

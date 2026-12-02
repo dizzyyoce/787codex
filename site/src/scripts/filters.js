@@ -5,6 +5,8 @@ if (root) {
   const selects = [...root.querySelectorAll("select[data-f]")];
   const text = root.querySelector("input.filter");
   const hideOld = root.querySelector("#hideOld");
+  const hidePre10 = root.querySelector("#hidePre10");
+  const era10 = () => document.documentElement.dataset.era === "1.0";
   const favOnly = root.querySelector("#favOnly");
   const favs = () => { try { return JSON.parse(localStorage.getItem("c787-favs") || "[]"); } catch { return []; } };
   const count = root.querySelector(".count");
@@ -13,6 +15,7 @@ if (root) {
   const params = new URLSearchParams(location.search);
 
   try { const s = localStorage.getItem("c787-hideOld"); if (hideOld && s !== null) hideOld.checked = s === "1"; } catch {}
+  try { const s = localStorage.getItem("c787-hidePre10"); if (hidePre10 && s !== null) hidePre10.checked = s === "1"; } catch {}
   for (const s of selects) if (params.get(s.dataset.f)) s.value = params.get(s.dataset.f);
 
   function apply() {
@@ -23,6 +26,7 @@ if (root) {
       let ok = Object.entries(f).every(([k, v]) => c.dataset[k] === v);
       if (ok && q.length) ok = q.every((t) => (c.dataset.text || c.textContent.toLowerCase()).includes(t));
       if (ok && hideOld?.checked && !f.status && c.dataset.status === "Superseded") ok = false;
+      if (ok && era10() && hidePre10?.checked && c.dataset.pre10) ok = false;
       if (ok && favOnly?.checked && !favs().includes(c.dataset.id)) ok = false;
       c.hidden = !ok;
       if (ok) n++;
@@ -39,6 +43,10 @@ if (root) {
   favOnly?.addEventListener("change", apply);
   document.addEventListener("c787:favs", () => { if (favOnly?.checked) apply(); });
   text?.addEventListener("input", apply);
+  hidePre10?.addEventListener("change", () => {
+    try { localStorage.setItem("c787-hidePre10", hidePre10.checked ? "1" : "0"); } catch {}
+    apply();
+  });
   hideOld?.addEventListener("change", () => {
     try { localStorage.setItem("c787-hideOld", hideOld.checked ? "1" : "0"); } catch {}
     apply();

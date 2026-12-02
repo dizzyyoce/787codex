@@ -92,6 +92,14 @@ export const buildsNewest = (list = data.builds) => byVideoDate(list, idDesc);
 export const mechanicsNewest = () => byVideoDate(data.mechanics, idDesc);
 export const comparePatch = (a, b) => String(a || "").localeCompare(String(b || ""), undefined, { numeric: true });
 
+// --- PoE2 1.0 ------------------------------------------------------------------------
+// From this date (UTC) the site shows the 1.0 view: builds last checked before 1.0 get a
+// "Pre-1.0" label and are hidden from the Builds list by default (see Base.astro).
+export const ERA_START = "2026-12-11T00:00:00Z";
+export const isPre10 = (b) => comparePatch(b.checked || b.patch, "1.0") < 0;
+// The frozen copy of the site from before 1.0, at /787codex/archive/ (git tag "archive-pre-1.0").
+export const archiveUrl = (p = "") => url("archive/" + p.replace(/^\//, ""));
+
 export const newestVideos = (n = 3) => data.videos.slice().sort((a, b) => b.date.localeCompare(a.date)).slice(0, n);
 
 /** The Codex entries made from a video (it's their main video): builds, mechanics, Mindset ideas,

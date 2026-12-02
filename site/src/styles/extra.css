@@ -250,3 +250,8 @@ details.incodex summary { cursor: pointer; color: var(--muted); width: fit-conte
 details.incodex summary:hover { color: var(--accent); }
 details.incodex summary .n { margin-left: 4px; font-size: 13px; }
 details.incodex ul { margin: 6px 0 2px; padding-left: 18px; display: grid; gap: 4px; }
+/* PoE2 1.0: pieces that only show from launch day (html[data-era="1.0"], set in Base.astro) */
+.era-only { display: none !important; }
+html[data-era="1.0"] .era-only { display: revert !important; }
+html[data-era="1.0"] label.toggle.era-only { display: flex !important; }
+.pill.pre10 { background: var(--chip); color: var(--muted); border: 1px dashed var(--line); }

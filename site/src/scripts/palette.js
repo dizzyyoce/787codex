@@ -61,7 +61,8 @@ function score(it, q, toks, exact, res) {
   }
   if (it._t.startsWith(q)) s += 40;
   else if (it._t.includes(q)) s += 20;
-  return s - (TYPE_RANK[it.type] ?? 5) - (STATUS_PENALTY[it.status] || 0);
+  const pre10 = it.pre10 && document.documentElement.dataset.era === "1.0" ? 8 : 0; // 1.0 builds first after launch
+  return s - (TYPE_RANK[it.type] ?? 5) - (STATUS_PENALTY[it.status] || 0) - pre10;
 }
 
 async function search(raw) {

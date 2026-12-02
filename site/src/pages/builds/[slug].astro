@@ -3,7 +3,7 @@ import Linked from "../../components/Linked.astro";
 import Base from "../../layouts/Base.astro";
 import VideoPanel from "../../components/VideoPanel.astro";
 import BuildTags from "../../components/BuildTags.astro";
-import { DATA, B, M, V, url, buildUrl, mechUrl, statusClass, short, relatedBuilds } from "../../lib/data.js";
+import { DATA, B, M, V, url, buildUrl, mechUrl, statusClass, short, relatedBuilds, isPre10, archiveUrl } from "../../lib/data.js";
 
 export function getStaticPaths() {
   return DATA.builds.map((b) => ({ params: { slug: b.slug }, props: { b } }));
@@ -26,10 +26,12 @@ const changes = b.changeIdx.map((i) => ({ ...DATA.changes[i], n: i + 1 }));
       {b.version && <div class="ver">{b.version}</div>}
       <div class="meta">
         <BuildTags b={b} />
+        {isPre10(b) && !process.env.SITE_ARCHIVE && <span class="pill pre10 era-only">Pre-1.0</span>}
         {b.nick && <span class="nick">“{b.nick}”</span>}
       </div>
       {newer && <p class="note">There’s a newer version: <a href={buildUrl(newer)} data-hc={"b:" + newer.id}>{newer.name}{newer.version ? ` (${newer.version})` : ""}</a></p>}
       {!newer && b.supersededBy && <p class="note">Newer version: {b.supersededBy}</p>}
+      {isPre10(b) && !process.env.SITE_ARCHIVE && <p class="note era-only">Pre-1.0: last checked on patch {b.checked}, before PoE2 1.0. <a href={archiveUrl(`builds/${b.slug}/`)}>See it in the Archive pre-1.0 →</a></p>}
 
       <h3>Main skills</h3>
       <div class="skills">{b.skills}</div>

@@ -2,7 +2,8 @@
 import Base from "../layouts/Base.astro";
 import Watch from "../components/Watch.astro";
 import Filters from "../components/Filters.astro";
-import { DATA, tagClass, byVideoDate } from "../lib/data.js";
+import { DATA, tagClass, byVideoDate, comparePatch } from "../lib/data.js";
+const allPre10 = DATA.toc.length > 0 && DATA.toc.every((t) => comparePatch(t.patch, "1.0") < 0);
 const list = byVideoDate(DATA.toc.map((t, i) => ({ ...t, anchor: "t" + (i + 1) })));
 const ORDER = ["Modifiers", "Wagers", "General guidance"];
 const present = [...new Set(DATA.toc.map((t) => t.section).filter(Boolean))];
@@ -12,6 +13,7 @@ const vids = [...new Set(DATA.toc.map((t) => t.video).filter(Boolean))];
 ---
 <Base title="Trial of Chaos" section="toc" description="787prada's Trial of Chaos guide notes: which modifiers to take and avoid.">
   <Filters noun="notes" favs placeholder="Filter Trial of Chaos notes…" fields={[{ key: "section", label: "Section", values: [...sections].sort() }]} />
+  {allPre10 && !process.env.SITE_ARCHIVE && <p class="note era-only">These notes are for patch 0.5.5, before PoE2 1.0.</p>}
   <p class="small" style="margin:-4px 0 12px">Source: {vids.map((v) => <Watch id={v} />)}</p>
   <div class="acc-tools">
     <div class="links"><button type="button" class="btn" data-acc-all="open">Open all</button><button type="button" class="btn" data-acc-all="close">Close all</button></div>
