@@ -1,5 +1,5 @@
 // The search and hover-card index, built once per deploy: /search.json
-import { DATA, V, buildUrl, mechUrl, url } from "../lib/data.js";
+import { DATA, V, buildUrl, mechUrl, mindUrl, url } from "../lib/data.js";
 
 const vid = (id) => (id && V[id] ? V[id].url : undefined);
 
@@ -10,13 +10,13 @@ export function GET() {
       k: "b:" + b.id, type: "Build", title: b.name + (b.version ? ` (${b.version})` : ""), url: buildUrl(b),
       sub: [b.cls, b.asc, "Patch " + b.patch].join(" · "), status: b.status, date: b.video && V[b.video] ? V[b.video].date : undefined, cls: b.cls, asc: b.asc, patch: b.patch, skills: b.skills,
       body: b.tech, video: vid(b.video), ninja: b.ninja || undefined,
-      text: [b.name, b.version, b.nick, b.cls, b.asc, b.skills, b.tech, b.mech].filter(Boolean).join(" "),
+      text: [b.name, b.version, b.nick, b.cls, b.asc, b.skills, b.status, b.tech, b.mech].filter(Boolean).join(" "),
     });
   }
   for (const m of DATA.mechanics) {
     items.push({
       k: "m:" + m.id, type: m.type === "Engine" ? "Mechanic · Engine" : "Mechanic · Tip", title: m.head, url: mechUrl(m),
-      sub: m.patch ? "Patch " + m.patch : "", body: m.desc, video: vid(m.video), text: [m.name, m.desc, m.notes].filter(Boolean).join(" "),
+      sub: m.patch ? "Patch " + m.patch : "", body: m.desc, video: vid(m.video), text: [m.name, m.desc, m.notes, m.full].filter(Boolean).join(" "),
     });
   }
   DATA.changes.forEach((c, i) => items.push({
@@ -28,8 +28,8 @@ export function GET() {
     body: t.note, video: vid(t.video), text: [t.section, t.topic, t.note].filter(Boolean).join(" "),
   }));
   DATA.mindset.forEach((p, i) => items.push({
-    k: p.fav, type: "Mindset", title: p.head, url: url(`mindset/#p${i + 1}`), sub: p.cat,
-    body: p.text, video: vid(p.video), text: [p.cat, p.title, p.text].filter(Boolean).join(" "),
+    k: p.fav, type: "Mindset", title: p.head, url: mindUrl(p), sub: p.cat,
+    body: p.text, video: vid(p.video), text: [p.cat, p.title, p.text, p.full].filter(Boolean).join(" "),
   }));
   for (const v of DATA.videos) {
     items.push({ k: "v:" + v.id, type: "Video", title: v.title, url: v.url, external: true, date: v.date,
