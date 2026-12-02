@@ -94,6 +94,20 @@ export const comparePatch = (a, b) => String(a || "").localeCompare(String(b || 
 
 export const newestVideos = (n = 3) => data.videos.slice().sort((a, b) => b.date.localeCompare(a.date)).slice(0, n);
 
+/** The Codex entries made from a video (it's their main video): builds, mechanics, Mindset ideas,
+ *  then one link each for Trial of Chaos notes and patch changes. Labels are the entries' own names. */
+export function entriesForVideo(id) {
+  const out = [];
+  for (const b of buildsNewest(data.builds.filter((b) => b.video === id)))
+    out.push({ label: b.name + (b.version ? ` (${b.version})` : ""), href: buildUrl(b), hc: "b:" + b.id });
+  for (const m of data.mechanics.filter((m) => m.video === id)) out.push({ label: m.head, href: mechUrl(m), hc: "m:" + m.id });
+  for (const p of data.mindset.filter((p) => p.video === id)) out.push({ label: p.head, href: mindUrl(p) });
+  if (data.toc.some((t) => t.video === id)) out.push({ label: "Trial of Chaos", href: url("trial-of-chaos/") });
+  const ci = data.changes.findIndex((c) => c.video === id);
+  if (ci >= 0) out.push({ label: "Patch Changes", href: url(`patch-changes/#c${ci + 1}`) });
+  return out;
+}
+
 export const SECTIONS = [
   { key: "builds", label: "Builds", path: "builds/", count: data.builds.length },
   { key: "mechanics", label: "Mechanics", path: "mechanics/", count: data.mechanics.length },

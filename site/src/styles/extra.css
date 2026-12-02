@@ -244,3 +244,9 @@ h2.section.grp .n { color: var(--muted); }
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 .acc-item details[open] + .acc-peek, .acc-titles .acc-peek { display: none; }
 @media (max-width: 520px) { .acc-peek { margin: -4px 16px 12px 16px; } }
+/* Under a video (Videos page, Home's Newest Videos): the Codex entries made from it, folded away */
+details.incodex { margin-top: 6px; font-size: 14px; }
+details.incodex summary { cursor: pointer; color: var(--muted); width: fit-content; }
+details.incodex summary:hover { color: var(--accent); }
+details.incodex summary .n { margin-left: 4px; font-size: 13px; }
+details.incodex ul { margin: 6px 0 2px; padding-left: 18px; display: grid; gap: 4px; }

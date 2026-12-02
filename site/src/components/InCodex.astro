@@ -1,0 +1,12 @@
+---
+// "In the Codex" under a video: a small expandable listing the entries made from that video.
+import { entriesForVideo } from "../lib/data.js";
+const { id } = Astro.props;
+const list = entriesForVideo(id);
+---
+{list.length > 0 && (
+  <details class="incodex">
+    <summary>In the Codex <span class="n">{list.length}</span></summary>
+    <ul>{list.map((e) => <li><a href={e.href} data-hc={e.hc}>{e.label}</a></li>)}</ul>
+  </details>
+)}
