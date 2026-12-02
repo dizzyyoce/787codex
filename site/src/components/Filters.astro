@@ -1,6 +1,6 @@
 ---
 // A filter bar for list pages. fields: [{ key, label, values }]
-const { fields = [], noun = "entries", hideOld = false, favs = false, placeholder = "Filter this list…" } = Astro.props;
+const { fields = [], noun = "entries", hideOld = false, hidePre10 = false, favs = false, placeholder = "Filter this list…" } = Astro.props;
 ---
 <div class="filters" data-filters data-noun={noun}>
   <label class="sr" for="ftext" style="position:absolute;left:-9999px">Filter</label>
@@ -16,6 +16,7 @@ const { fields = [], noun = "entries", hideOld = false, favs = false, placeholde
   ))}
   {favs && <label class="toggle"><input type="checkbox" id="favOnly"> ★ Favourites only</label>}
   {hideOld && <label class="toggle"><input type="checkbox" id="hideOld" checked> Hide superseded versions</label>}
+  {hidePre10 && !process.env.SITE_ARCHIVE && <label class="toggle era-only"><input type="checkbox" id="hidePre10" checked> Hide pre-1.0 builds</label>}
   <span class="count"></span>
 </div>
 <script>import "../scripts/filters.js";</script>

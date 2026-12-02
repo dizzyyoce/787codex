@@ -76,6 +76,31 @@ jobs:
           rm -f dist/sw.js dist/sitemap.xml
           cp -r dist ../../site/dist/preview
 
+      - name: Look for the archive tag
+        id: archive
+        run: |
+          if git ls-remote --exit-code --tags origin archive-pre-1.0 >/dev/null; then echo "found=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v7
+        if: steps.archive.outputs.found == 'true'
+        with:
+          ref: archive-pre-1.0
+          path: archive-src
+      - name: Build the Archive pre-1.0 (frozen copy from the archive-pre-1.0 tag, its own workbook)
+        if: steps.archive.outputs.found == 'true'
+        # A broken archive never stops the live site from publishing.
+        continue-on-error: true
+        env:
+          SITE_BASE: /787codex/archive/
+          SITE_ARCHIVE: "1"
+        run: |
+          python archive-src/scripts/export.py archive-src/compendium.xlsx archive-src/site/src/data/codex.json
+          cd archive-src/site
+          npm ci
+          npm run build
+          rm -f dist/sw.js dist/sitemap.xml
+          cp ../compendium.xlsx dist/787prada_Codex.xlsx
+          cp -r dist ../../site/dist/archive
+
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

@@ -1,5 +1,5 @@
 // The search and hover-card index, built once per deploy: /search.json
-import { DATA, V, buildUrl, mechUrl, mindUrl, url } from "../lib/data.js";
+import { DATA, V, buildUrl, mechUrl, mindUrl, url, isPre10 } from "../lib/data.js";
 
 const vid = (id) => (id && V[id] ? V[id].url : undefined);
 
@@ -9,7 +9,7 @@ export function GET() {
     items.push({
       k: "b:" + b.id, type: "Build", title: b.name + (b.version ? ` (${b.version})` : ""), url: buildUrl(b),
       sub: [b.cls, b.asc, "Patch " + b.patch].join(" · "), status: b.status, date: b.video && V[b.video] ? V[b.video].date : undefined, cls: b.cls, asc: b.asc, patch: b.patch, skills: b.skills,
-      body: b.tech, video: vid(b.video), ninja: b.ninja || undefined,
+      body: b.tech, video: vid(b.video), ninja: b.ninja || undefined, pre10: (isPre10(b) && !process.env.SITE_ARCHIVE) || undefined,
       text: [b.name, b.version, b.nick, b.cls, b.asc, b.skills, b.status, b.tech, b.mech].filter(Boolean).join(" "),
     });
   }

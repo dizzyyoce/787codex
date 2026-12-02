@@ -8,7 +8,7 @@ import "@fontsource/source-sans-3/600.css";
 import "@fontsource/source-sans-3/700.css";
 import "../styles/base.css";
 import "../styles/extra.css";
-import { DATA, SECTIONS, url, fmtDate, newestVideos, ytId } from "../lib/data.js";
+import { DATA, SECTIONS, url, fmtDate, newestVideos, ytId, ERA_START, archiveUrl } from "../lib/data.js";
 import { GOATCOUNTER } from "../lib/config.js";
 
 const { title, description, section, compactHeader = true, image = "og/default.png", noindex = false } = Astro.props;
@@ -19,6 +19,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 // Test copy (built from the "preview" branch into /787codex/preview/): hidden from search engines,
 // no visitor counting, and a banner saying it isn't the live site.
 const PREVIEW = process.env.SITE_PREVIEW === "1";
+// Archive pre-1.0 (built from the git tag "archive-pre-1.0" into /787codex/archive/): frozen,
+// hidden from search engines, with a banner, and never switches to the 1.0 view below.
+const ARCHIVE = process.env.SITE_ARCHIVE === "1";
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -27,7 +30,7 @@ const PREVIEW = process.env.SITE_PREVIEW === "1";
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{fullTitle}</title>
 <meta name="description" content={desc}>
-{noindex || PREVIEW ? <meta name="robots" content="noindex"> : <link rel="canonical" href={canonical}>}
+{noindex || PREVIEW || ARCHIVE ? <meta name="robots" content="noindex"> : <link rel="canonical" href={canonical}>}
 <meta property="og:type" content="website">
 <meta property="og:title" content={fullTitle}>
 <meta property="og:description" content={desc}>
@@ -42,10 +45,20 @@ const PREVIEW = process.env.SITE_PREVIEW === "1";
 <link rel="manifest" href={url("manifest.webmanifest")}>
 <link rel="apple-touch-icon" href={url("icon-192.png")}>
 <meta name="theme-color" content="#15161a">
+{!ARCHIVE && <script is:inline define:vars={{ launch: ERA_START }}>
+  // From PoE2 1.0's launch, builds last checked before 1.0 are labelled "Pre-1.0" and hidden from
+  // the Builds list by default. "?era10" previews that view early; "?era10=0" turns the preview off.
+  try {
+    const p = new URLSearchParams(location.search);
+    if (p.has("era10")) p.get("era10") === "0" ? localStorage.removeItem("c787-era10") : localStorage.setItem("c787-era10", "1");
+    if (Date.now() >= Date.parse(launch) || localStorage.getItem("c787-era10")) document.documentElement.dataset.era = "1.0";
+  } catch {}
+</script>}
 {GOATCOUNTER && !PREVIEW && <script is:inline async data-goatcounter={`https://${GOATCOUNTER}.goatcounter.com/count`} src="https://gc.zgo.at/count.js"></script>}
 </head>
 <body data-base={url()}>
 {PREVIEW && <div style="background:var(--accent);color:#fff;text-align:center;font-size:14px;padding:6px 12px">Test copy, not the live site · <a href="https://dizzyyoce.github.io/787codex/" style="color:#fff">Go to the live site</a></div>}
+{ARCHIVE && <div style="background:var(--accent);color:#fff;text-align:center;font-size:14px;padding:6px 12px">Archive pre-1.0: the Codex as it stood on patch 0.5.5. It isn't updated · <a href="https://dizzyyoce.github.io/787codex/" style="color:#fff">Go to the live site</a></div>}
 <header class={"top wrap" + (compactHeader ? " compact" : "")}>
  <div class="intro">
   <div class="brand"><a class="home" href={url()}><h1>787prada Codex</h1></a><span class="updated">Newest video {fmtDate(DATA.updated)}</span></div>
@@ -94,6 +107,7 @@ const PREVIEW = process.env.SITE_PREVIEW === "1";
 <footer class="wrap">
   Compiled from 787prada's videos. Status shows whether a build still works as covered; "Last checked" is the latest patch it was checked against (video or patch notes).{" "}
   <a href={url("787prada_Codex.xlsx")}>Download the spreadsheet (.xlsx)</a>.
+  {!ARCHIVE && <span class="era-only"> <a href={archiveUrl()}>Archive pre-1.0</a> (patch 0.5.5).</span>}
   <span class="hide-touch"> Press <kbd>/</kbd> to search.</span>
 </footer>
 
