@@ -68,6 +68,8 @@ nav.tabs::-webkit-scrollbar { display: none; }
 nav.tabs a { flex: none; text-decoration: none; color: var(--muted); font: 600 15px/1 var(--body); padding: 10px 12px 12px; border-bottom: 3px solid transparent; white-space: nowrap; }
 nav.tabs a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
 nav.tabs a .n { font-weight: 400; color: var(--muted); font-size: 13px; margin-left: 4px; }
+/* Phones: the six section tabs wrap onto two rows instead of scrolling off the right edge */
+@media (max-width: 600px) { nav.tabs { flex-wrap: wrap; overflow-x: visible; gap: 0 2px; } nav.tabs a { padding: 8px 8px 9px; } }
 
 main { padding-block: 16px 48px; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }

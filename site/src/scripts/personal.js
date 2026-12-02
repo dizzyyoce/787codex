@@ -76,9 +76,14 @@ if (since) {
   });
 }
 
-// ---- Offline copy (service worker) --------------------------------------------
-if ("serviceWorker" in navigator && document.body.dataset.sw && (location.protocol === "https:" || location.hostname === "localhost")) {
-  addEventListener("load", () => navigator.serviceWorker.register(document.body.dataset.sw).catch(() => {}));
+// ---- Offline copy removed (Dec 2026) ---------------------------------------------
+// Readers who visited before still have the old service worker and its saved pages.
+// Remove both; sw.js itself is now a worker that deletes the saved pages and unregisters.
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.getRegistrations().then((regs) => regs.forEach((r) => r.unregister())).catch(() => {});
+}
+if ("caches" in window) {
+  caches.keys().then((keys) => keys.filter((k) => k.startsWith("codex-")).forEach((k) => caches.delete(k))).catch(() => {});
 }
 
 // ---- Favourites ----------------------------------------------------------------
