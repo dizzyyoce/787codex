@@ -189,11 +189,23 @@ for m in mechanics:
         phrase_owner.setdefault(c, m["id"])
 link_phrases = sorted(({"text": t, "id": i} for t, i in phrase_owner.items()), key=lambda x: -len(x["text"]))
 
-by_name = {}
+# "Superseded by" names a build; when several versions share that name, it points at the
+# newest version that isn't itself Superseded (newest = latest video date, then the higher
+# row on the Builds tab). This keeps the link right whatever order the Builds rows are in.
+video_date = {v["id"]: str(v["date"] or "") for v in videos}
+
+
+def newest_version(name, exclude):
+    same = [b for b in builds if norm(b["name"]) == norm(name) and b is not exclude]
+    pool = [b for b in same if b["status"] != "Superseded"] or same
+    if not pool:
+        return None
+    # max() keeps the first of equal keys, i.e. the higher row on the Builds tab
+    return max(pool, key=lambda b: video_date.get(b["video"], ""))["id"]
+
+
 for b in builds:
-    by_name.setdefault(norm(b["name"]), b["id"])
-for b in builds:
-    b["supersededById"] = by_name.get(norm(b["supersededBy"])) if b["supersededBy"] else None
+    b["supersededById"] = newest_version(b["supersededBy"], b) if b["supersededBy"] else None
     # older versions that point at this build
 for b in builds:
     b["olderIds"] = [o["id"] for o in builds if o["supersededById"] == b["id"]]
