@@ -128,6 +128,7 @@ function move(d) {
 
 function go(it, newTab) {
   if (!it) return;
+  window.goatcounter?.count?.({ path: "search-pick", title: it.title, event: true });
   if (newTab || it.external) window.open(it.url, "_blank", "noopener");
   else location.href = it.url;
 }

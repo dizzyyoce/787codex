@@ -1,5 +1,5 @@
 ---
-// Fonts are bundled with the site (no Google Fonts request; they also work offline)
+// Fonts are bundled with the site (no Google Fonts request)
 import "@fontsource/barlow-condensed/600.css";
 import "@fontsource/barlow-condensed/700.css";
 import "@fontsource/source-sans-3/400.css";
@@ -17,7 +17,7 @@ const desc = description || "A community reference compiled from 787prada’s Po
 const nv = newestVideos(1)[0];
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // Test copy (built from the "preview" branch into /787codex/preview/): hidden from search engines,
-// no visitor counting, no offline copy, and a banner saying it isn't the live site.
+// no visitor counting, and a banner saying it isn't the live site.
 const PREVIEW = process.env.SITE_PREVIEW === "1";
 ---
 <!DOCTYPE html>
@@ -44,11 +44,11 @@ const PREVIEW = process.env.SITE_PREVIEW === "1";
 <meta name="theme-color" content="#15161a">
 {GOATCOUNTER && !PREVIEW && <script is:inline async data-goatcounter={`https://${GOATCOUNTER}.goatcounter.com/count`} src="https://gc.zgo.at/count.js"></script>}
 </head>
-<body data-base={url()} data-sw={PREVIEW ? undefined : url("sw.js")}>
+<body data-base={url()}>
 {PREVIEW && <div style="background:var(--accent);color:#fff;text-align:center;font-size:14px;padding:6px 12px">Test copy, not the live site · <a href="https://dizzyyoce.github.io/787codex/" style="color:#fff">Go to the live site</a></div>}
 <header class={"top wrap" + (compactHeader ? " compact" : "")}>
  <div class="intro">
-  <div class="brand"><a class="home" href={url()}><h1>787prada Codex</h1></a><span class="updated">Updated {fmtDate(DATA.updated)}</span></div>
+  <div class="brand"><a class="home" href={url()}><h1>787prada Codex</h1></a><span class="updated">Newest video {fmtDate(DATA.updated)}</span></div>
   {!compactHeader && <p class="lead">{desc}</p>}
   {!compactHeader && <div class="newest"><b>Newest video:</b> <a href={nv.url} target="_blank" rel="noopener">{nv.title}</a></div>}
  </div>
@@ -92,7 +92,7 @@ const PREVIEW = process.env.SITE_PREVIEW === "1";
   <slot />
 </main>
 <footer class="wrap">
-  Compiled from 787prada's videos. Status shows whether a build still works as covered; "Last checked" is the patch it was last confirmed on.{" "}
+  Compiled from 787prada's videos. Status shows whether a build still works as covered; "Last checked" is the latest patch it was checked against (video or patch notes).{" "}
   <a href={url("787prada_Codex.xlsx")}>Download the spreadsheet (.xlsx)</a>.
   <span class="hide-touch"> Press <kbd>/</kbd> to search.</span>
 </footer>
@@ -103,6 +103,7 @@ const PREVIEW = process.env.SITE_PREVIEW === "1";
   import "../scripts/palette.js";
   import "../scripts/hovercard.js";
   import "../scripts/personal.js";
+  import "../scripts/stats.js";
 </script>
 </body>
 </html>

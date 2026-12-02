@@ -48,7 +48,8 @@ const changes = b.changeIdx.map((i) => ({ ...DATA.changes[i], n: i + 1 }));
         <h3>Patch changes affecting this build</h3>
         <ul class="related changes">{changes.map((c) => (
           <li><span class="chip">Patch {c.patch}</span> <a href={url(`patch-changes/#c${c.n}`)}><b>{c.head}</b></a>
-            <span class="small">{c.what}</span></li>))}</ul>
+            <span class="small">{c.what}</span>
+            {c.affects && <span class="small"><b>Affects:</b> {c.affects}</span>}</li>))}</ul>
       </>}
 
       <div class="links">
