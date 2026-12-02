@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
-import { DATA, url, buildUrl, mechUrl, newestVideos, recentlyAdded } from "../lib/data.js";
-const recent = recentlyAdded(5);
+import InCodex from "../components/InCodex.astro";
+import { DATA, url, buildUrl, mechUrl, newestVideos } from "../lib/data.js";
 const nv = newestVideos(4);
 // Table of contents: what each section holds. Mechanics and Mindset list their groups,
 // each linking to the section already filtered.
@@ -53,15 +53,10 @@ const redirects = {
     </div>))}
   </div>
 
-  <h2 class="section">Newest videos</h2>
+  <h2 class="section">Newest Videos</h2>
   <div class="tablewrap"><table class="vids"><tbody>{nv.map((v) => (
     <tr data-date={v.date}><td class="d">{v.date}</td><td><a href={v.url} target="_blank" rel="noopener">{v.title}</a>
-      <div class="meta" style="margin-top:4px"><span class="chip">{v.type}</span><span class="chip">{v.patch}</span></div></td></tr>))}
-  </tbody></table></div>
-
-  <h2 class="section">Recently added</h2>
-  <div class="tablewrap"><table class="vids"><tbody>{recent.map((e) => (
-    <tr><td class="d">{e.date}</td><td><a href={e.href} data-hc={e.hc}>{e.label}</a>
-      <div class="meta" style="margin-top:4px"><span class="chip">{e.kind}</span></div></td></tr>))}
+      <div class="meta" style="margin-top:4px"><span class="chip">{v.type}</span><span class="chip">{v.patch}</span></div>
+      <InCodex id={v.id} /></td></tr>))}
   </tbody></table></div>
 </Base>

@@ -58,7 +58,7 @@ function badge(el) {
 }
 
 if (since) {
-  // Video rows (Videos tab, home page's Newest videos) carry data-date too but get no badge.
+  // Video rows (Videos tab, home page's Newest Videos) carry data-date too but get no badge.
   document.querySelectorAll("[data-date]:not(tr)").forEach((el) => {
     const id = el.dataset.id || el.closest(".dhead")?.querySelector("[data-fav]")?.dataset.fav;
     if (isNew(el.dataset.date, id)) badge(el);

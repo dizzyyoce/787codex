@@ -108,16 +108,6 @@ export function entriesForVideo(id) {
   return out;
 }
 
-/** The newest builds, mechanics and Mindset ideas, by their video's upload date (builds first on a tie). */
-export function recentlyAdded(n = 5) {
-  const all = [
-    ...data.builds.filter((b) => b.status !== "Superseded").map((b) => ({ kind: "Build", label: b.name + (b.version ? ` (${b.version})` : ""), href: buildUrl(b), hc: "b:" + b.id, video: b.video, rank: 0 })),
-    ...data.mechanics.map((m) => ({ kind: "Mechanic", label: m.head, href: mechUrl(m), hc: "m:" + m.id, video: m.video, rank: 1 })),
-    ...data.mindset.map((p) => ({ kind: "Mindset", label: p.head, href: mindUrl(p), video: p.video, rank: 2 })),
-  ].filter((e) => videoDate(e));
-  return byVideoDate(all, (a, b) => a.rank - b.rank).slice(0, n).map((e) => ({ ...e, date: videoDate(e) }));
-}
-
 export const SECTIONS = [
   { key: "builds", label: "Builds", path: "builds/", count: data.builds.length },
   { key: "mechanics", label: "Mechanics", path: "mechanics/", count: data.mechanics.length },
