@@ -27,6 +27,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: main
+          fetch-depth: 2  # the commit before, so the workbook check can compare with it
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -36,8 +37,13 @@ jobs:
           cache: npm
           cache-dependency-path: site/package-lock.json
       - run: pip install openpyxl==3.1.5
-      - name: Turn compendium.xlsx into the site's data (warnings show on the run's summary page)
-        run: python scripts/export.py compendium.xlsx site/src/data/codex.json
+      - name: Turn compendium.xlsx into the site's data (warnings and changes show on the run's summary page)
+        run: |
+          if git show HEAD~1:compendium.xlsx > /tmp/previous.xlsx 2>/dev/null; then
+            python scripts/export.py compendium.xlsx site/src/data/codex.json --previous /tmp/previous.xlsx
+          else
+            python scripts/export.py compendium.xlsx site/src/data/codex.json
+          fi
       - name: Build the site
         working-directory: site
         run: |
