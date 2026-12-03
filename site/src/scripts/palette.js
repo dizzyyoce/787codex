@@ -116,13 +116,23 @@ function showPreview() {
       ${it.video || it.external ? `<a class="btn primary" href="${esc(it.video || it.url)}" target="_blank" rel="noopener">▶ Watch</a>` : ""}
       ${it.ninja ? `<a class="btn" href="${esc(it.ninja)}" target="_blank" rel="noopener">poe.ninja ↗</a>` : ""}
     </div>`;
+  preview.scrollTop = 0;
 }
 
-function move(d) {
+// Keep the highlighted result in view by scrolling the results list only (scrollIntoView
+// also scrolled the panel and the page behind it).
+function reveal(li) {
+  const top = li.offsetTop - list.offsetTop, bottom = top + li.offsetHeight;
+  if (top < list.scrollTop) list.scrollTop = top - 6;
+  else if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight + 6;
+}
+
+function move(d, byMouse) {
   if (!results.length) return;
   sel = (sel + d + results.length) % results.length;
   list.querySelectorAll("[role=option]").forEach((li) => li.setAttribute("aria-selected", li.dataset.i == sel));
-  document.getElementById("pr" + sel)?.scrollIntoView({ block: "nearest" });
+  const li = document.getElementById("pr" + sel);
+  if (li && !byMouse) reveal(li); // the mouse is already over it, so don't jump the list
   input.setAttribute("aria-activedescendant", "pr" + sel);
   showPreview();
 }
@@ -162,7 +172,7 @@ list.addEventListener("click", (e) => {
 });
 list.addEventListener("mousemove", (e) => {
   const li = e.target.closest("[role=option]");
-  if (li && +li.dataset.i !== sel) move(+li.dataset.i - sel);
+  if (li && +li.dataset.i !== sel) move(+li.dataset.i - sel, true);
 });
 // click anywhere else closes the panel
 document.addEventListener("pointerdown", (e) => { if (!pal.hidden && !box.contains(e.target)) close(); });
