@@ -41,17 +41,19 @@ main > h2.section:first-of-type { margin-top: 4px; }
 .search .skey { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none; }
 .search.open input, .search input:focus { border-color: var(--accent); }
 .search input:focus + .skey { display: none; }
-.sdrop { position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 50; display: grid; grid-template-columns: minmax(0, 1fr); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 18px 50px rgb(0 0 0 / .3); overflow: hidden; max-height: min(70vh, 620px); }
+.sdrop { position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 50; display: grid; grid-template-columns: minmax(0, 1fr); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 18px 50px rgb(0 0 0 / .3); overflow: hidden; overflow: clip; max-height: min(70vh, 620px); grid-template-rows: minmax(0, 1fr); }
+/* the row is capped at the panel's height, so the list and the preview each scroll on their own;
+   overflow: clip stops the panel itself being scrolled (which moved both panes together) */
 .sdrop[hidden] { display: none; }
 .sres { display: flex; flex-direction: column; min-height: 0; }
-.sres ul { list-style: none; margin: 0; padding: 6px; overflow-y: auto; flex: 1; }
+.sres ul { list-style: none; margin: 0; padding: 6px; overflow-y: auto; overscroll-behavior: contain; flex: 1; min-height: 0; }
 .sres li a { display: grid; gap: 1px; padding: 8px 12px; border-radius: 8px; text-decoration: none; color: var(--ink); }
 .sres li[aria-selected="true"] a { background: var(--chip); box-shadow: inset 3px 0 0 var(--accent); }
 .sres li.none { padding: 12px; color: var(--muted); font-size: 14px; }
 .sprev { display: none; }
 @media (min-width: 820px) {
   .sdrop { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
-  .sprev { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border-left: 1px solid var(--line); overflow-y: auto; }
+  .sprev { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border-left: 1px solid var(--line); overflow-y: auto; overscroll-behavior: contain; min-height: 0; }
   .sprev:empty { display: none; }
 }
 .sprev-body { display: -webkit-box; -webkit-line-clamp: 9; -webkit-box-orient: vertical; overflow: hidden; font-size: 14px; }
