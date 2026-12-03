@@ -5,7 +5,7 @@ import AccThumb from "../../components/AccThumb.astro";
 import Filters from "../../components/Filters.astro";
 import { DATA, tagClass, byVideoDate, mindUrl } from "../../lib/data.js";
 const list = byVideoDate(DATA.mindset.map((m, i) => ({ ...m, anchor: "p" + (i + 1) })));
-const ORDER = ["Core Principle", "How-To", "Mindset"];
+const ORDER = ["Core Principle", "How-To", "Reality Check"];
 const present = [...new Set(DATA.mindset.map((m) => m.cat).filter(Boolean))];
 const cats = [...ORDER.filter((c) => present.includes(c)), ...present.filter((c) => !ORDER.includes(c)).sort()];
 const groups = cats.map((c) => ({ cat: c, id: "cat-" + c.toLowerCase().replace(/[^a-z0-9]+/g, "-"), items: list.filter((m) => m.cat === c) }));
