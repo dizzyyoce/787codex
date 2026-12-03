@@ -41,11 +41,11 @@ const redirects = {
     if (h && redirects[h] !== undefined) location.replace(base + redirects[h]);
   </script>
   <section id="favs" hidden>
-    <h2 class="section">Your favourites</h2>
+    <h2 class="section home">Your favourites</h2>
     <ul class="favlist"></ul>
   </section>
 
-  <h2 class="section">What's in the Codex</h2>
+  <h2 class="section home">What's in the Codex</h2>
   <div class="acc">{toc.map((s) => (
     <div class="toc-row">
       <a class="toc-title" href={url(s.path)}>{s.title}</a>
@@ -53,7 +53,7 @@ const redirects = {
     </div>))}
   </div>
 
-  <h2 class="section">Newest Videos</h2>
+  <h2 class="section home">Newest Videos</h2>
   <div class="tablewrap"><table class="vids"><tbody>{nv.map((v) => (
     <tr data-date={v.date}><td class="d">{v.date}</td><td><a href={v.url} target="_blank" rel="noopener">{v.title}</a>
       <div class="meta" style="margin-top:4px"><span class="chip">{v.type}</span><span class="chip">{v.patch}</span></div>

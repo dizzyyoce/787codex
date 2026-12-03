@@ -19,6 +19,7 @@
   --st-unv: #7d3560; --st-unv-bg: #f6e1ec;
   --display: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
   --body: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+  --title: "Cinzel", Georgia, serif; /* site title and Home page section headings only */
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
