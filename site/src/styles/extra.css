@@ -260,12 +260,3 @@ html[data-era="1.0"] label.toggle.era-only { display: flex !important; }
 
 /* Cinzel: site title (every page) and Home page section headings */
 .brand h1, h2.section.home { font-family: var(--title); }
-
-/* A patch note at the top of a description ("1.0: …" in the workbook): the rest predates it */
-.patch-note { max-width: 65ch; margin: 0 0 12px; padding: 8px 12px; border-left: 4px solid var(--st-part);
-  background: var(--st-part-bg); border-radius: 4px; }
-.patch-note .text { color: var(--ink); }
-.patch-note-head { margin: 0 0 4px; font-family: var(--display); font-weight: 700; font-size: 15px;
-  text-transform: uppercase; letter-spacing: .03em; color: var(--st-part); }
-.patch-note-foot { margin: 6px 0 0; font-size: 13px; color: var(--ink); opacity: .8; font-style: italic; }
-.peek-note { color: var(--st-part); }
