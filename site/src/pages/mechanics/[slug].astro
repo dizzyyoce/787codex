@@ -2,7 +2,7 @@
 import Linked from "../../components/Linked.astro";
 import Base from "../../layouts/Base.astro";
 import VideoPanel from "../../components/VideoPanel.astro";
-import { DATA, V, M, url, buildUrl, mechUrl, statusClass, short, tagClass, OLD_MECH_SLUGS } from "../../lib/data.js";
+import { DATA, V, M, url, buildUrl, mechUrl, statusClass, short, tagClass, OLD_MECH_SLUGS, splitPatchNote } from "../../lib/data.js";
 
 export function getStaticPaths() {
   return [
@@ -14,6 +14,9 @@ export function getStaticPaths() {
 }
 const { m, forward } = Astro.props;
 const usedBy = DATA.builds.filter((b) => b.mechIds.includes(m.id));
+// A patch note on the short text also goes above the full description, if there is one.
+const pn = splitPatchNote(m.desc).note;
+const body = m.full ? (pn ? `${pn.patch}: ${pn.body}\n\n${m.full}` : m.full) : m.desc;
 const more = m.more.map((id) => V[id]).filter(Boolean);
 ---
 {forward ? <html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content={`0; url=${mechUrl(m)}`}><link rel="canonical" href={mechUrl(m)}><title>{m.head}</title></head><body><p>This page has moved: <a href={mechUrl(m)}>{m.head}</a></p></body></html> :
@@ -25,7 +28,7 @@ const more = m.more.map((id) => V[id]).filter(Boolean);
     <article class="card">
       <div class="dhead"><h1 class="dtitle">{m.head}</h1><button type="button" class="star big" data-fav={m.fav} aria-pressed="false" aria-label="Add to favourites" title="Add to favourites">☆</button></div>
       <div class="meta"><span class={tagClass("mtype", m.type)}>{m.type === "Engine" ? "Engine (used by many builds)" : "Tip"}</span>{m.patch && <span class="chip">Patch {m.patch}</span>}</div>
-      <Linked text={m.full || m.desc} exclude={m.id} />
+      <Linked text={body} exclude={m.id} />
       {m.notes && !m.notesUrl && <p class="note">{m.notes}</p>}
       {m.notesUrl && <div class="links"><a class="btn" href={m.notesUrl} target="_blank" rel="noopener">{m.notes} ↗</a></div>}
       {usedBy.length > 0 && <>
