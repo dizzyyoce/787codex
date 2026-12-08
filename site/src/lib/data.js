@@ -2,6 +2,16 @@ import data from "../data/codex.json";
 
 export const DATA = data;
 
+// A description can open with a patch note as its own paragraph ("1.0: …", then a blank line).
+// The site shows it as a highlighted box above the older text, so readers know the rest predates it.
+export function splitPatchNote(s) {
+  const t = String(s ?? "");
+  const m = t.match(/^(\d+(?:\.\d+)+):[ \t]*([\s\S]*?)(?:\n[ \t]*\n([\s\S]*))?$/);
+  if (!m) return { note: null, rest: t };
+  const body = m[2].trim();
+  return { note: { patch: m[1], body: body.charAt(0).toUpperCase() + body.slice(1) }, rest: (m[3] || "").trim() };
+}
+
 // Headings are shown in title case (AP style) without changing the workbook, where the
 // capitalisation drives mechanic auto-linking: every word capitalised except short articles,
 // conjunctions and prepositions, which stay lower case unless they start or end the heading or
