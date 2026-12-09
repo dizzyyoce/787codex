@@ -256,6 +256,8 @@ details.incodex ul { margin: 6px 0 2px; padding-left: 18px; display: grid; gap: 
 .era-only { display: none !important; }
 html[data-era="1.0"] .era-only { display: revert !important; }
 html[data-era="1.0"] label.toggle.era-only { display: flex !important; }
+/* from launch, a pre-1.0 build's "Pre-1.0" label takes the place of its "Patch 0.x" tag */
+html[data-era="1.0"] .era-hide { display: none !important; }
 .pill.pre10 { background: var(--chip); color: var(--muted); border: 1px dashed var(--line); }
 
 /* Cinzel: site title (every page) and Home page section headings */
