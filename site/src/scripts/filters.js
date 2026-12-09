@@ -26,7 +26,7 @@ if (root) {
       let ok = Object.entries(f).every(([k, v]) => c.dataset[k] === v);
       if (ok && q.length) ok = q.every((t) => (c.dataset.text || c.textContent.toLowerCase()).includes(t));
       if (ok && hideOld?.checked && !f.status && c.dataset.status === "Superseded") ok = false;
-      if (ok && era10() && hidePre10?.checked && c.dataset.pre10) ok = false;
+      if (ok && era10() && hidePre10?.checked && !f.status && c.dataset.pre10 && c.dataset.status === "Dead") ok = false;
       if (ok && favOnly?.checked && !favs().includes(c.dataset.id)) ok = false;
       c.hidden = !ok;
       if (ok) n++;
