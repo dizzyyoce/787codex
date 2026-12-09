@@ -13,6 +13,7 @@ import { SECTIONS, url } from "../lib/data.js";
         <h3>Did you mean</h3>
         <ul class="related" id="nf-list"></ul>
       </div>
+      <p class="text era-only" id="nf-archive" hidden>If it was in the Codex before PoE2 1.0, it may have been removed since: <a id="nf-archive-link" href="#">try the same page in the Archive pre-1.0 →</a></p>
       <p class="text">Try the search box above, or go to a section:</p>
       <div class="meta">{SECTIONS.map((s) => <a class="chip tag" href={url(s.path)}>{s.label}</a>)}</div>
       <p><a class="btn" href={url()}>← Home</a></p>
@@ -20,6 +21,14 @@ import { SECTIONS, url } from "../lib/data.js";
   </div>
   <script>
     import { loadIndex, esc, statusClass } from "../scripts/index.js";
+    // Pages removed after 1.0 still exist in the frozen archive: offer the same path there.
+    {
+      const m = location.pathname.match(/^(\/787codex\/)(?!archive\/|preview\/)(builds|mechanics|mindset)\/[^/]+\/?$/);
+      if (m && !document.querySelector("[data-site-archive]")) {
+        document.getElementById("nf-archive-link").href = m[1] + "archive/" + location.pathname.slice(m[1].length);
+        document.getElementById("nf-archive").hidden = false;
+      }
+    }
     // words from the missing address, e.g. /builds/abysal-lich-twister/ -> "abysal lich twister"
     const words = decodeURIComponent(location.pathname.split("/").filter(Boolean).pop() || "")
       .toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length >= 3 && !["builds", "mechanics", "787codex", "html"].includes(w));

@@ -2,7 +2,7 @@
 import Linked from "../../components/Linked.astro";
 import Base from "../../layouts/Base.astro";
 import VideoPanel from "../../components/VideoPanel.astro";
-import { DATA, V, M, url, buildUrl, mechUrl, statusClass, short, tagClass, OLD_MECH_SLUGS } from "../../lib/data.js";
+import { DATA, V, M, url, buildUrl, mechUrl, statusClass, short, tagClass, OLD_MECH_SLUGS, isPre10, archiveUrl } from "../../lib/data.js";
 
 export function getStaticPaths() {
   return [
@@ -24,7 +24,8 @@ const more = m.more.map((id) => V[id]).filter(Boolean);
     <VideoPanel main={m.video} more={m.more} />
     <article class="card">
       <div class="dhead"><h1 class="dtitle">{m.head}</h1><button type="button" class="star big" data-fav={m.fav} aria-pressed="false" aria-label="Add to favourites" title="Add to favourites">☆</button></div>
-      <div class="meta"><span class={tagClass("mtype", m.type)}>{m.type === "Engine" ? "Engine (used by many builds)" : "Tip"}</span>{m.patch && <span class="chip">Patch {m.patch}</span>}</div>
+      <div class="meta"><span class={tagClass("mtype", m.type)}>{m.type === "Engine" ? "Engine (used by many builds)" : "Tip"}</span>{m.patch && <span class="chip">Patch {m.patch}</span>}{isPre10(m) && !process.env.SITE_ARCHIVE && <span class="pill pre10 era-only">Pre-1.0</span>}</div>
+      {isPre10(m) && !process.env.SITE_ARCHIVE && <p class="note era-only">Pre-1.0: last checked on patch {m.checked || m.patch}, before PoE2 1.0. <a href={archiveUrl(`mechanics/${m.slug}/`)}>See it in the Archive pre-1.0 →</a></p>}
       <Linked text={m.full || m.desc} exclude={m.id} />
       {m.notes && !m.notesUrl && <p class="note">{m.notes}</p>}
       {m.notesUrl && <div class="links"><a class="btn" href={m.notesUrl} target="_blank" rel="noopener">{m.notes} ↗</a></div>}
