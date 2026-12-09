@@ -4,7 +4,7 @@ import Filters from "../../components/Filters.astro";
 import Linked from "../../components/Linked.astro";
 import Watch from "../../components/Watch.astro";
 import AccThumb from "../../components/AccThumb.astro";
-import { mechUrl, tagClass, mechanicsNewest, isPre10 } from "../../lib/data.js";
+import { mechUrl, tagClass, mechanicsNewest, isPre10, splitPatchNote } from "../../lib/data.js";
 const list = mechanicsNewest();
 const groups = [
   { type: "Engine", label: "Engine (used by many builds)", id: "engines" },
@@ -32,7 +32,7 @@ const groups = [
               <AccThumb id={m.video} />
             </div>
           </details>
-          {m.desc && <div class="acc-peek" aria-hidden="true">{m.desc}</div>}
+          {m.desc && (() => { const { note, rest } = splitPatchNote(m.desc); return <div class="acc-peek" aria-hidden="true">{note ? <><b class="peek-note">Changed in {note.patch}:</b> {note.body}</> : rest}</div>; })()}
           <button type="button" class="star" data-fav={m.fav} aria-pressed="false" aria-label="Add to favourites" title="Add to favourites">☆</button>
         </div>))}
       </div>
