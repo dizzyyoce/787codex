@@ -16,6 +16,10 @@ import sys, json, datetime, re, os
 import openpyxl
 
 args = sys.argv[1:]
+# TEMPORARY (remove before merging): the test copy reads the Codex66 workbook kept on this branch.
+_pw = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "preview-workbook.xlsx")
+if os.environ.get("SITE_PREVIEW") and os.path.exists(_pw) and args:
+    args[0] = _pw
 PREV = None
 if "--previous" in args:
     i = args.index("--previous")
