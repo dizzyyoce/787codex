@@ -23,7 +23,7 @@ const groups = [
         <div class="acc-item" data-row data-id={m.fav} data-type={m.type} id={m.id.toLowerCase()}
           data-text={[m.name, m.desc, m.notes].filter(Boolean).join(" ").toLowerCase()}>
           <details>
-            <summary>{m.head}{m.patch && <span class={"chip" + (isPre10(m) && !process.env.SITE_ARCHIVE ? " era-hide" : "")}>Patch {m.patch}</span>}{isPre10(m) && !process.env.SITE_ARCHIVE && <span class="pill pre10 era-only">Pre-1.0</span>}</summary>
+            <summary>{m.head}<span class="acc-tags">{m.patch && <span class={"chip" + (isPre10(m) && !process.env.SITE_ARCHIVE ? " era-hide" : "")}>Patch {m.patch}</span>}{isPre10(m) && !process.env.SITE_ARCHIVE && <span class="pill pre10 era-only">Pre-1.0</span>}</span></summary>
             <div class="acc-body has-thumb">
               <div class="acc-main">
               <Linked text={m.desc} exclude={m.id} />
