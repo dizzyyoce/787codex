@@ -124,7 +124,7 @@ builds = [{"id": b["Build ID"], "name": b["Build"], "version": b["Version"], "ni
            "family": b["Family"], "supersededBy": b["Superseded by"], "video": b["Video"], "_row": b["_row"]}
           for b in rows("Builds")]
 mechanics = [{"id": m["ID"], "name": m["Mechanic"], "type": m["Type"], "desc": m["Description"], "notes": m["Notes"],
-              "notesUrl": m.get("Notes__url"), "patch": m["Patch"], "video": m["Video"],
+              "notesUrl": m.get("Notes__url"), "patch": m["Patch"], "checked": m.get("Last checked"), "video": m["Video"],
               "full": m.get("Full description"),
               "more": split_list(m["More sources"]), "_row": m["_row"]} for m in rows("Mechanics")]
 changes = [{"patch": c["Patch"], "item": c["Item / node / mechanic"], "what": c["What changed"],

@@ -11,12 +11,10 @@
   --chip: #efe9df;
   /* Status colours: colour-blind safe (Okabe-Ito based). Blue = working; yellow -> orange -> dark orange = worse; grey = retired */
   --st-cur: #0b4f78; --st-cur-bg: #cfe5f3;
-  --st-pw: #2b6a8f; --st-pw-bg: #eaf4fb;
   --st-nerf: #6f5600; --st-nerf-bg: #f8f0a8;
   --st-part: #844a00; --st-part-bg: #f6d58c;
   --st-dead: #7f2e00; --st-dead-bg: #f0b48a;
   --st-old: #5d6068; --st-old-bg: #e9e7e3;
-  --st-unv: #7d3560; --st-unv-bg: #f6e1ec;
   --display: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
   --body: "Source Sans 3", "Segoe UI", Arial, sans-serif;
   --title: "Cinzel", Georgia, serif; /* site title and Home page section headings only */
@@ -26,16 +24,16 @@
   :root:not([data-theme="light"]) {
     --bg: #15161a; --surface: #1e2026; --ink: #ecebe8; --muted: #a3a5ad; --line: #30333b;
     --accent: #e09a52; --accent-ink: #1a1206; --chip: #2a2c33;
-    --st-cur: #8cc8ec; --st-cur-bg: #12324a; --st-pw: #b9ddf3; --st-pw-bg: #1a2a36; --st-nerf: #efe48a; --st-nerf-bg: #38341a;
-    --st-part: #f2c46a; --st-part-bg: #3e2e10; --st-dead: #ff9a5c; --st-dead-bg: #4a220c; --st-old: #b3b5bc; --st-old-bg: #2b2d33; --st-unv: #e9a9cc; --st-unv-bg: #3a1f2e;
+    --st-cur: #8cc8ec; --st-cur-bg: #12324a; --st-nerf: #efe48a; --st-nerf-bg: #38341a;
+    --st-part: #f2c46a; --st-part-bg: #3e2e10; --st-dead: #ff9a5c; --st-dead-bg: #4a220c; --st-old: #b3b5bc; --st-old-bg: #2b2d33;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #15161a; --surface: #1e2026; --ink: #ecebe8; --muted: #a3a5ad; --line: #30333b;
   --accent: #e09a52; --accent-ink: #1a1206; --chip: #2a2c33;
-  --st-cur: #8cc8ec; --st-cur-bg: #12324a; --st-pw: #b9ddf3; --st-pw-bg: #1a2a36; --st-nerf: #efe48a; --st-nerf-bg: #38341a;
-  --st-part: #f2c46a; --st-part-bg: #3e2e10; --st-dead: #ff9a5c; --st-dead-bg: #4a220c; --st-old: #b3b5bc; --st-old-bg: #2b2d33; --st-unv: #e9a9cc; --st-unv-bg: #3a1f2e;
+  --st-cur: #8cc8ec; --st-cur-bg: #12324a; --st-nerf: #efe48a; --st-nerf-bg: #38341a;
+  --st-part: #f2c46a; --st-part-bg: #3e2e10; --st-dead: #ff9a5c; --st-dead-bg: #4a220c; --st-old: #b3b5bc; --st-old-bg: #2b2d33;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -89,12 +87,10 @@ main { padding-block: 16px 48px; }
 .nick { font-size: 14px; color: var(--muted); font-style: italic; }
 .pill { font-size: 13px; font-weight: 700; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
 .s-current { color: var(--st-cur); background: var(--st-cur-bg); }
-.s-presumed-working { color: var(--st-pw); background: var(--st-pw-bg); outline: 1px dashed var(--st-pw); outline-offset: -1px; }
-.s-slight-nerf { color: var(--st-nerf); background: var(--st-nerf-bg); }
+.s-nerfed { color: var(--st-nerf); background: var(--st-nerf-bg); }
 .s-partly-dead { color: var(--st-part); background: var(--st-part-bg); }
 .s-dead { color: var(--st-dead); background: var(--st-dead-bg); }
 .s-superseded { color: var(--st-old); background: var(--st-old-bg); }
-.s-unverified { color: var(--st-unv); background: var(--st-unv-bg); }
 .skills { font-weight: 600; font-size: 15px; }
 .text { margin: 0; max-width: 65ch; white-space: pre-line; }
 .small { font-size: 14px; color: var(--muted); margin: 0; }

@@ -17,6 +17,7 @@ export function GET() {
     items.push({
       k: "m:" + m.id, type: m.type === "Engine" ? "Mechanic · Engine" : "Mechanic · Tip", title: m.head, url: mechUrl(m),
       sub: m.patch ? "Patch " + m.patch : "", body: m.desc, video: vid(m.video), text: [m.name, m.desc, m.notes, m.full].filter(Boolean).join(" "),
+      pre10: (isPre10(m) && !process.env.SITE_ARCHIVE) || undefined,
     });
   }
   DATA.changes.forEach((c, i) => items.push({

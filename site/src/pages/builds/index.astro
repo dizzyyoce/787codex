@@ -13,5 +13,5 @@ const uniq = (k) => [...new Set(DATA.builds.map((b) => b[k]).filter(Boolean))].s
     { key: "patch", label: "Patch", values: uniq("patch") },
   ]} />
   <div class="grid two">{buildsNewest().map((b) => <BuildCard b={b} />)}</div>
-  <p class="empty" hidden>No builds match. Clear the filter or choose “all”.{!process.env.SITE_ARCHIVE && <span class="era-only"> Builds from before 1.0 are hidden: untick “Hide pre-1.0 builds” to see them.</span>}</p>
+  <p class="empty" hidden>No builds match. Clear the filter or choose “all”.{!process.env.SITE_ARCHIVE && <span class="era-only"> Dead builds from before 1.0 are hidden: untick “Hide dead pre-1.0 builds” to see them.</span>}</p>
 </Base>

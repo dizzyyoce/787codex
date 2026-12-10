@@ -256,7 +256,18 @@ details.incodex ul { margin: 6px 0 2px; padding-left: 18px; display: grid; gap: 
 .era-only { display: none !important; }
 html[data-era="1.0"] .era-only { display: revert !important; }
 html[data-era="1.0"] label.toggle.era-only { display: flex !important; }
+/* from launch, a pre-1.0 build's "Pre-1.0" label takes the place of its "Patch 0.x" tag */
+html[data-era="1.0"] .era-hide { display: none !important; }
 .pill.pre10 { background: var(--chip); color: var(--muted); border: 1px dashed var(--line); }
 
 /* Cinzel: site title (every page) and Home page section headings */
 .brand h1, h2.section.home { font-family: var(--title); }
+
+/* A patch note at the top of a description ("1.0: …" in the workbook): the rest predates it */
+.patch-note { max-width: 65ch; margin: 0 0 12px; padding: 8px 12px; border-left: 4px solid var(--st-part);
+  background: var(--st-part-bg); border-radius: 4px; }
+.patch-note .text { color: var(--ink); }
+.patch-note-head { margin: 0 0 4px; font-family: var(--display); font-weight: 700; font-size: 15px;
+  text-transform: uppercase; letter-spacing: .03em; color: var(--st-part); }
+.patch-note-foot { margin: 6px 0 0; font-size: 13px; color: var(--ink); opacity: .8; font-style: italic; }
+.peek-note { color: var(--st-part); }
