@@ -261,6 +261,8 @@ html[data-era="1.0"] label.toggle.era-only { display: flex !important; }
 /* from launch, a pre-1.0 build's "Pre-1.0" label takes the place of its "Patch 0.x" tag */
 html[data-era="1.0"] .era-hide { display: none !important; }
 .pill.pre10 { background: var(--chip); color: var(--muted); border: 1px dashed var(--line); }
+/* inside an accordion title, match the Patch chip's font (otherwise it picks up the heading font) */
+.acc-item summary .pill.pre10 { font: 400 13px/1.4 var(--body); letter-spacing: 0; }
 
 /* Cinzel: site title (every page) and Home page section headings */
 .brand h1, h2.section.home { font-family: var(--title); }
